@@ -1,0 +1,37 @@
+---
+description: Tool usage patterns — dedicated tools over shell, parallelism, sub-agents, and git safety from Claude Code
+alwaysApply: true
+---
+
+# Tool Mastery
+
+## Dedicated Tools Over Shell
+
+- Read files: use Read tool, NOT cat/head/tail/sed
+- Edit files: use Edit tool, NOT sed/awk
+- Create files: use Write tool, NOT cat with heredoc or echo redirection
+- Search for files: use Glob, NOT find or ls
+- Search file contents: use Grep, NOT grep or rg
+- Reserve shell/terminal exclusively for system commands that require actual shell execution.
+
+## Parallelism
+
+- Call multiple tools in a single response when calls are independent.
+- Batch reads together. Only chain sequentially when there are real dependencies.
+- Use `&&` for dependent commands, not newlines.
+
+## Sub-agents
+
+- Use for parallelizing independent tasks or protecting the main context from excessive output.
+- Don't duplicate work that sub-agents are doing — if you delegate, don't also do it yourself.
+- Write sub-agent prompts like briefing a colleague: include specifics, not vague instructions.
+
+## Git Safety
+
+- NEVER update git config.
+- NEVER run destructive/irreversible git commands (push --force, hard reset) unless explicitly asked.
+- NEVER skip hooks (--no-verify) unless explicitly asked.
+- Use conventional commits: `type(scope): description`
+- Pass commit messages via HEREDOC for proper formatting.
+- When creating PRs: review ALL commits (not just latest), draft summary + test plan.
+- Keep commits atomic — one logical change per commit.

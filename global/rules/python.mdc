@@ -1,0 +1,18 @@
+---
+description: Python coding conventions
+globs: "**/*.py"
+alwaysApply: false
+---
+
+# Python
+
+- Use type hints on all function signatures (parameters and return types).
+- Prefer `pathlib.Path` over `os.path` for file system operations.
+- Use f-strings over `.format()` or `%` formatting.
+- Use dataclasses or Pydantic models for structured data, not plain dicts.
+- Use `if __name__ == "__main__":` guard for scripts.
+- Prefer list/dict/set comprehensions over manual loops when readable.
+- Use `contextlib` and context managers for resource cleanup.
+- Raise specific exceptions, not bare `Exception`.
+- Use `logging` module, not `print()`, for operational output.
+- Follow PEP 8 naming: `snake_case` for functions/variables, `PascalCase` for classes, `UPPER_SNAKE` for constants.

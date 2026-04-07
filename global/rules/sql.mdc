@@ -1,0 +1,18 @@
+---
+description: SQL and database migration conventions
+globs: "**/*.sql, **/prisma/**"
+alwaysApply: false
+---
+
+# SQL & Migrations
+
+- Migrations are append-only in production. Never edit a deployed migration.
+- Always add indexes for foreign keys and frequently queried columns.
+- Use transactions for multi-statement changes.
+- Name constraints explicitly (e.g. `fk_orders_user_id`, `idx_users_email`).
+- Prefer `NOT NULL` with defaults over nullable columns when possible.
+- Use `EXISTS` over `IN` for correlated subqueries.
+- Write `SELECT` with explicit column lists, not `SELECT *` in application code.
+- Add `ON DELETE` / `ON UPDATE` clauses to foreign keys explicitly.
+- Use `EXPLAIN ANALYZE` to verify query performance before deploying.
+- Keep migration files small and focused: one logical change per migration.

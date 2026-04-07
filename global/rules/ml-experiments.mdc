@@ -1,0 +1,18 @@
+---
+description: Machine learning experiment conventions
+globs: "**/train*, **/model*, **/experiment*"
+alwaysApply: false
+---
+
+# ML Experiments
+
+- Pin ALL random seeds (Python, NumPy, PyTorch/TF, CUDA) at the start.
+- Log every hyperparameter BEFORE training starts, not after.
+- Version datasets: record source, date, preprocessing steps, row counts.
+- Save model checkpoints at regular intervals, not just at the end.
+- Document what was tried and WHY — negative results are valuable.
+- Track metrics systematically: use MLflow, W&B, or even a simple CSV.
+- Always compare against a baseline. Report relative improvement, not just absolute.
+- Separate data loading, preprocessing, training, and evaluation into distinct stages.
+- Check for data leakage: no test data in training, no future data in features.
+- Use config files or argument parsers for hyperparameters, not hardcoded values.

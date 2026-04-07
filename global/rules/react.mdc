@@ -1,0 +1,18 @@
+---
+description: React component patterns and conventions
+globs: "**/*.tsx"
+alwaysApply: false
+---
+
+# React
+
+- Functional components only. No class components.
+- Extract custom hooks for reusable logic. Name them `use*`.
+- Colocate styles, types, and tests with their component.
+- Use `React.memo` only when you've measured a performance problem, not preemptively.
+- Prefer server components in Next.js App Router. Use `"use client"` only when needed.
+- Derive state from props/existing state instead of syncing with `useEffect`.
+- Use `useCallback`/`useMemo` only for referential stability or expensive computations, not by default.
+- Keep components focused: if a component does too many things, split it.
+- Handle loading, error, and empty states explicitly.
+- Use keys that are stable, unique identifiers — never array indices for dynamic lists.

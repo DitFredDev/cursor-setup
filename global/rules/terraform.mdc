@@ -1,0 +1,18 @@
+---
+description: Terraform and infrastructure-as-code conventions
+globs: "**/*.tf"
+alwaysApply: false
+---
+
+# Terraform
+
+- Use modules for reusable infrastructure patterns.
+- Store state remotely (S3, GCS, Terraform Cloud) — never commit `.tfstate`.
+- Always run `terraform plan` before `terraform apply`.
+- Tag all resources with: environment, team, project, managed-by.
+- Use variables with descriptions and validation rules.
+- Use `locals` for computed values to avoid repetition.
+- Pin provider versions in `required_providers`.
+- Separate environments with workspaces or directory structure, not conditionals.
+- Use `data` sources to reference existing infrastructure, don't hardcode IDs.
+- Name resources descriptively: `aws_s3_bucket.app_uploads`, not `aws_s3_bucket.bucket1`.

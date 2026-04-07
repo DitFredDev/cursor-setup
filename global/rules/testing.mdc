@@ -1,0 +1,18 @@
+---
+description: Testing conventions and patterns
+globs: "**/*.test.*, **/*.spec.*"
+alwaysApply: false
+---
+
+# Testing
+
+- Test behavior, not implementation details. Tests should survive refactors.
+- Use Arrange-Act-Assert (AAA) structure in each test.
+- Write descriptive test names: `should reject expired tokens` over `test1`.
+- Mock at boundaries (APIs, databases, file system), not internal functions.
+- Each test should be independent — no shared mutable state between tests.
+- Test edge cases: empty inputs, nulls, boundary values, error paths.
+- Prefer integration tests for critical paths, unit tests for pure logic.
+- Don't test framework behavior — trust that your ORM/router/etc. works.
+- Keep test files colocated with source or in a mirrored test directory.
+- Use factories or builders for test data, not copy-pasted object literals.

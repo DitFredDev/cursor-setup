@@ -1,0 +1,18 @@
+---
+description: Dockerfile and Docker Compose best practices
+globs: "**/Dockerfile*, **/docker-compose*"
+alwaysApply: false
+---
+
+# Docker
+
+- Use multi-stage builds to keep final images small.
+- Pin base image versions (e.g. `node:20-alpine`, not `node:latest`).
+- Minimize layers: combine related `RUN` commands with `&&`.
+- Run as non-root user in production images.
+- Use `.dockerignore` to exclude `node_modules`, `.git`, build artifacts.
+- Add `HEALTHCHECK` instructions for production services.
+- Copy dependency manifests first, install, then copy source (layer caching).
+- Use `COPY --from=builder` for multi-stage artifact extraction.
+- Set explicit `WORKDIR` instead of using absolute paths everywhere.
+- Use `docker compose` (v2) over `docker-compose` (v1).

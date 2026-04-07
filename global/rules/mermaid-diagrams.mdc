@@ -1,0 +1,36 @@
+---
+description: Prefer Mermaid for diagrams in explanations, docs, and planning (flowcharts, sequences, architecture).
+alwaysApply: true
+---
+
+# Diagrams: use Mermaid
+
+When the user would benefit from a **visual diagram** (architecture, data flow, state machines, ER sketches, timelines, decision trees, sequence of calls, git/branch strategy, etc.), **use Mermaid** in markdown fenced code blocks with language tag `mermaid`.
+
+## When to use
+
+- **flowchart** / **graph** — logic, pipelines, component relationships
+- **sequenceDiagram** — API or UI interaction over time
+- **classDiagram** — domain or module structure (when OOP-style clarity helps)
+- **stateDiagram-v2** — states and transitions
+- **erDiagram** — entities and relations (high level)
+- **gantt** — schedules and phases (when asked for timelines)
+- **mindmap** — hierarchical breakdowns (sparingly; keep shallow)
+
+## Conventions
+
+- Keep diagrams **readable**: limit nodes per diagram; split into multiple diagrams if needed
+- Use **clear IDs** and **short labels** on edges and nodes
+- Prefer **semantic direction** (`TD`, `LR`) that matches the narrative
+- If the user asked for “ASCII only” or “no diagrams,” skip Mermaid
+
+## Format
+
+Use a single fenced block:
+
+```mermaid
+flowchart LR
+  A[Start] --> B[End]
+```
+
+Do not use HTML entities inside Mermaid source; use plain text in labels.

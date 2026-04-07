@@ -1,0 +1,18 @@
+---
+description: Jupyter notebook and data science conventions
+globs: "**/*.ipynb"
+alwaysApply: false
+---
+
+# Data Science Notebooks
+
+- Clear all outputs before committing notebooks to version control.
+- Add markdown cells between code cells to explain intent and findings.
+- Set random seeds at the top of the notebook for reproducibility.
+- Document data assumptions: expected schema, value ranges, known quality issues.
+- Use virtual environments or conda envs. Pin dependency versions.
+- Keep notebooks focused: one analysis question per notebook.
+- Extract reusable logic into `.py` modules, import them into notebooks.
+- Name notebooks with a numbered prefix for ordering: `01-data-loading.ipynb`.
+- Use `%matplotlib inline` or equivalent at the top, not in every cell.
+- Always print `df.shape`, `df.dtypes`, and `df.describe()` after loading data.

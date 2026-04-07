@@ -1,0 +1,18 @@
+---
+description: Mobile development conventions (iOS/Android/React Native)
+globs: "**/*.swift, **/*.kt"
+alwaysApply: false
+---
+
+# Mobile
+
+- Add accessibility labels to all interactive elements.
+- Handle app lifecycle events properly (background, foreground, termination).
+- Test on both platforms (iOS and Android) for cross-platform projects.
+- Handle network errors gracefully — assume connectivity is unreliable.
+- Use platform-native navigation patterns (tab bars, navigation stacks).
+- Avoid blocking the main/UI thread — use async patterns for I/O and computation.
+- Support dynamic type / text scaling for accessibility.
+- Cache network responses appropriately. Show stale data over empty states.
+- Follow platform naming conventions: `camelCase` (Swift/Kotlin), `PascalCase` for types.
+- Request permissions lazily (at point of use), not on app launch.

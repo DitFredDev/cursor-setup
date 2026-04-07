@@ -1,0 +1,15 @@
+---
+description: Project-specific conventions and architecture
+alwaysApply: true
+---
+
+# Project Conventions
+
+## Architecture
+<!-- Fill in: monorepo layout, key directories, tech stack -->
+
+## Commands
+<!-- Fill in: build, test, lint, dev commands -->
+
+## Patterns
+<!-- Fill in: project-specific patterns, naming, file organization -->

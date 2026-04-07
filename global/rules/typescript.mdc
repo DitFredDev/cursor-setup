@@ -1,0 +1,18 @@
+---
+description: TypeScript coding conventions
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# TypeScript
+
+- Use strict types. Avoid `any` — prefer `unknown` and narrow with type guards.
+- Add explicit return types on exported functions and public methods.
+- Prefer `unknown` over `any` in catch blocks: `catch (err: unknown)`.
+- Use discriminated unions over complex conditional types when modeling variants.
+- Prefer `interface` for object shapes, `type` for unions and intersections.
+- Use `readonly` for properties and arrays that shouldn't be mutated.
+- Barrel exports via `index.ts` for public APIs of modules.
+- Use `satisfies` operator to validate types without widening.
+- Prefer `Map`/`Set` over plain objects for dynamic key collections.
+- Use template literal types for string patterns when precision matters.
